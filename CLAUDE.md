@@ -1,4 +1,4 @@
 # CLAUDE.md
 
 @AGENTS.md
-@mspice-eda/docs/WORKFLOW.md
+@lohuwika-eda/docs/WORKFLOW.md

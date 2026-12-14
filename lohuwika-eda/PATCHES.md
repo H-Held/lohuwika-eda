@@ -1,7 +1,7 @@
 # Changes to KiCad code
 
 Base: KiCad tag `10.0.8`, commit `e432beac2668303194ba2040274f9e5efe773fc0`.
-Every changed KiCad file gets a row. New files outside `mspice-eda/` too.
+Every changed KiCad file gets a row. New files outside `lohuwika-eda/` too.
 
 | File | Reason | Ticket | Upstream status |
 |---|---|---|---|
