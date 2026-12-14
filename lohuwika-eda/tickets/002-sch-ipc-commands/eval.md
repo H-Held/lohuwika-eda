@@ -2,7 +2,7 @@
 
 ## Setup
 
-Build as in `mspice-eda/docs/TESTING.md` (after eda#001). Start `kicad.exe`
+Build as in `lohuwika-eda/docs/TESTING.md` (after eda#001). Start `kicad.exe`
 with a copy of `demos/` (never the original). IPC client: a small script
 that sends the protobuf envelope to the socket path of that KiCad instance. Put
 the script and its output under the ticket's `evidence/` folder, not in KiCad

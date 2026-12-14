@@ -31,7 +31,7 @@ on Windows. Others can repeat the build.
   output. A failure blocks the merge. No test is changed or skipped.
 - R5: A damaged project file gives a clear error message and no crash. The
   damaged file stays unchanged.
-- R6: `mspice-eda/docs/TESTING.md` has the exact tested commands, versions
+- R6: `lohuwika-eda/docs/TESTING.md` has the exact tested commands, versions
   (Visual Studio, Windows SDK, CMake, vcpkg commit), times and disk space.
 
 ## Edge cases and errors
@@ -44,7 +44,7 @@ on Windows. Others can repeat the build.
 
 ## Affected areas
 
-- `mspice-eda/docs/TESTING.md`, `mspice-eda/CHANGELOG.md`. Local, ignored:
+- `lohuwika-eda/docs/TESTING.md`, `lohuwika-eda/CHANGELOG.md`. Local, ignored:
   build folder, `CMakeUserPresets.json`.
 
 ## Out of scope
@@ -59,4 +59,4 @@ on Windows. Others can repeat the build.
   [KiCad's guide](https://dev-docs.kicad.org/en/build/windows-msvc/).
 - 2026-12-09: Henry: eda#001 may run on Dennis's own Windows machine; R6
   documents it so others can repeat the build. A Windows installer is wanted
-  later (fork: eda#006; main installer for MSpice and Studio: own ticket).
+  later (fork: eda#006; main installer for LoHuWiKa and Studio: own ticket).

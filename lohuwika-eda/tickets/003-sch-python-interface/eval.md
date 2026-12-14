@@ -4,13 +4,13 @@
 
 Fork build from eda#001, `kicad.exe` running with a copy of a `demos/` project.
 `python -m venv` in a folder outside the repository, `pip install -e
-mspice-eda/python`. Tests: `python -m pytest mspice-eda/python/tests`.
+lohuwika-eda/python`. Tests: `python -m pytest lohuwika-eda/python/tests`.
 
 ## Checks
 
 | # | Req | Kind | Step | Pass when |
 |---|---|---|---|---|
-| C1 | R1 | positive | `python -c "import mspice_eda_sch as m; print(m.connect().sheets())"` | exit 0, root sheet listed |
+| C1 | R1 | positive | `python -c "import lohuwika_eda_sch as m; print(m.connect().sheets())"` | exit 0, root sheet listed |
 | C2 | R1 | negative | same command with KiCad closed | exit not 0, `ConnectionError: KiCad is not running or its API is disabled` |
 | C3 | R2 | positive | read `symbols()` and `nets()` of a demo | counts equal the editor's BOM and netlist export |
 | C4 | R2 | negative | call `symbols(sheet="/nope/")` | `SchematicApiError`, status `AS_BAD_REQUEST`, message from KiCad |
@@ -22,11 +22,11 @@ mspice-eda/python`. Tests: `python -m pytest mspice-eda/python/tests`.
 | C10 | R5 | negative | check that the exception text equals KiCad's text byte for byte (recorded session) | no text added or removed |
 | C11 | R6 | positive | `connect()` against the fork | returns a `Schematic` |
 | C12 | R6 | negative | `connect()` against a recorded session with an unsupported API version | `VersionMismatch`, message names both versions |
-| C13 | R6 | negative | `connect()` against unmodified KiCad 10.0.8 | `SchematicApiError` `AS_UNHANDLED`, text `this KiCad has no schematic API; use mspice-eda` |
+| C13 | R6 | negative | `connect()` against unmodified KiCad 10.0.8 | `SchematicApiError` `AS_UNHANDLED`, text `this KiCad has no schematic API; use lohuwika-eda` |
 
 ## Required tests
 
-- `python -m pytest mspice-eda/python/tests`, plus all fast tests.
+- `python -m pytest lohuwika-eda/python/tests`, plus all fast tests.
 
 ## Done when
 

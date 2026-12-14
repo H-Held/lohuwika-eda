@@ -1,19 +1,19 @@
-# Rules for AI agents working in mspice-eda
+# Rules for AI agents working in lohuwika-eda
 
-mspice-eda is an optional fork of KiCad 10.0.8. It is not an official KiCad
+lohuwika-eda is an optional fork of KiCad 10.0.8. It is not an official KiCad
 release. Binding for every AI tool. Read before changing anything:
 
-1. [mspice-eda/docs/WORKFLOW.md](mspice-eda/docs/WORKFLOW.md): branches, locks, progress, merge, tests, decisions
-2. [mspice-eda/docs/PRODUCT_PLAN.md](mspice-eda/docs/PRODUCT_PLAN.md): parts, order, boundaries
-3. [mspice-eda/tickets/README.md](mspice-eda/tickets/README.md), and
-   [mspice-eda/tickets/BOARD.md](mspice-eda/tickets/BOARD.md) **on `mspice-eda/10.0-dev`**
-4. [mspice-eda/docs/TESTING.md](mspice-eda/docs/TESTING.md)
-5. [mspice-eda/PATCHES.md](mspice-eda/PATCHES.md), KiCad's [CONTRIBUTING.md](CONTRIBUTING.md)
+1. [lohuwika-eda/docs/WORKFLOW.md](lohuwika-eda/docs/WORKFLOW.md): branches, locks, progress, merge, tests, decisions
+2. [lohuwika-eda/docs/PRODUCT_PLAN.md](lohuwika-eda/docs/PRODUCT_PLAN.md): parts, order, boundaries
+3. [lohuwika-eda/tickets/README.md](lohuwika-eda/tickets/README.md), and
+   [lohuwika-eda/tickets/BOARD.md](lohuwika-eda/tickets/BOARD.md) **on `mspice-eda/10.0-dev`**
+4. [lohuwika-eda/docs/TESTING.md](lohuwika-eda/docs/TESTING.md)
+5. [lohuwika-eda/PATCHES.md](lohuwika-eda/PATCHES.md), KiCad's [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Henry's orders of 2026-12-11
 
-Same text in all four repositories (MSpice, mspice-studio, mspice-emu,
-mspice-eda) on their `dev` and `main` branches. Where this section differs
+Same text in all four repositories (LoHuWiKa, lohuwika-studio, lohuwika-emu,
+lohuwika-eda) on their `dev` and `main` branches. Where this section differs
 from WORKFLOW.md, this section wins.
 
 ### For everyone
@@ -57,7 +57,7 @@ other people and their AIs follow the normal rules.
 - **Small deviations from a ticket** (texts, names, order, another way to the
   same result): no question. Record them in `SUMMARY.md`.
 - **Releases on `main`.** Dennis and his AI may merge `dev` into `main` and set
-  the release tag for a release, following `docs/RELEASING.md` in MSpice, only
+  the release tag for a release, following `docs/RELEASING.md` in LoHuWiKa, only
   after all tests pass. Version 1.0.0 stays Henry's decision. Never force-push,
   never delete a permanent branch.
 
@@ -67,12 +67,12 @@ other people and their AIs follow the normal rules.
 |---|---|
 | `main` | `mspice-eda/10.0` |
 | `dev` | `mspice-eda/10.0-dev` |
-| `tickets/`, `decisions/`, `docs/`, `CHANGELOG.md`, `THIRD_PARTY.md` | same path under `mspice-eda/` |
+| `tickets/`, `decisions/`, `docs/`, `CHANGELOG.md`, `THIRD_PARTY.md` | same path under `lohuwika-eda/` |
 | `AGENTS.md`, `CLAUDE.md` | repository root |
-| Tag `vX.Y.Z` | `mspice-eda-vX.Y.Z` on `mspice-eda/10.0` |
+| Tag `vX.Y.Z` | `lohuwika-eda-vX.Y.Z` on `mspice-eda/10.0` |
 
-Protected here: `AGENTS.md`, `CLAUDE.md`, `mspice-eda/docs/WORKFLOW.md`,
-`mspice-eda/docs/PRODUCT_PLAN.md`, all `LICENSE*` files, `.github/`,
+Protected here: `AGENTS.md`, `CLAUDE.md`, `lohuwika-eda/docs/WORKFLOW.md`,
+`lohuwika-eda/docs/PRODUCT_PLAN.md`, all `LICENSE*` files, `.github/`,
 `.gitlab-ci.yml`, `.gitlab/`. Rust and Cargo rules apply only to Rust code.
 This fork has none.
 
@@ -85,7 +85,7 @@ Details and exceptions: WORKFLOW.md.
   error messages verbatim. Not for legal texts, program output, expected test
   output, quotes, protocol fields. Full sentences for warnings, procedures,
   questions.
-- **Lock first, then work.** Lock = `mspice-eda/tickets/NNN-slug/LOCK.md` on
+- **Lock first, then work.** Lock = `lohuwika-eda/tickets/NNN-slug/LOCK.md` on
   `mspice-eda/10.0-dev`. Only the holder releases it. Only Henry overrides.
 - **Branch** `ticket/NNN-slug` from `mspice-eda/10.0-dev`, merge back yourself
   with `--no-ff`. Ticket fields `Base`, `Branch`, `Merge into` win.
@@ -97,25 +97,25 @@ Details and exceptions: WORKFLOW.md.
   minutes of active work. Short `SUMMARY.md` at merge.
 - **Cleanup ticket every 5 merged tickets:** review, refactor, clean up code
   and tests, no behaviour change. Whoever merges the 5th ticket creates it from
-  `mspice-eda/tickets/_template/cleanup/`. Details: WORKFLOW.md, "Cleanup ticket".
+  `lohuwika-eda/tickets/_template/cleanup/`. Details: WORKFLOW.md, "Cleanup ticket".
 - **Assume, record, continue.** Ask Henry only for important decisions, in
-  `mspice-eda/decisions/open/` on `mspice-eda/10.0-dev`.
+  `lohuwika-eda/decisions/open/` on `mspice-eda/10.0-dev`.
 - **No secrets, private data, e-mail addresses or local user paths** in files.
 
 ## Every change
 
 - Positive and negative tests for every feature or fix. Exact expected result,
   exact error. Never manipulate tests.
-- Own code: GPLv3, under `mspice-eda/`. Language C++, KiCad core stays C++.
-- Every change to KiCad code: row in `mspice-eda/PATCHES.md`. Keep it small.
+- Own code: GPLv3, under `lohuwika-eda/`. Language C++, KiCad core stays C++.
+- Every change to KiCad code: row in `lohuwika-eda/PATCHES.md`. Keep it small.
 - No change to KiCad file formats.
-- Never include or link MSpice or Studio code, not even as a DLL. No MSpice
-  source code, submodule or binaries in this repository. mspice-eda must run
-  without MSpice.
+- Never include or link LoHuWiKa or Studio code, not even as a DLL. No LoHuWiKa
+  source code, submodule or binaries in this repository. lohuwika-eda must run
+  without LoHuWiKa.
 - Only panel, menu entries and missing IPC calls belong here. Other logic
-  belongs to `mspice-kicad` (Rust, own process). Studio is started as a separate
+  belongs to `lohuwika-eda` (Rust, own process). Studio is started as a separate
   program.
 - KiCad code: KiCad style rules. English everywhere.
 - Commits: `area: summary` (areas: fork, ipc, panel, docs, ci, repo, tickets),
   signed off with `git commit -s`.
-- Add an entry with version impact to `mspice-eda/CHANGELOG.md`.
+- Add an entry with version impact to `lohuwika-eda/CHANGELOG.md`.

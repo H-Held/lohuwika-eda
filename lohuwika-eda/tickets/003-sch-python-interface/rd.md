@@ -9,7 +9,7 @@
 - Branch: ticket/003-sch-python-interface
 - Merge into: mspice-eda/10.0-dev
 - Needs: eda#002: schematic IPC commands merged
-- Related: eda#001, MSpice#028
+- Related: eda#001, LoHuWiKa#028
 - Decision: none
 - Version impact: Y
 
@@ -23,7 +23,7 @@ Python module. No Python interpreter inside eeschema.
 
 ## Requirements
 
-- R1: Python package `mspice_eda_sch` in `mspice-eda/python/`. `connect()` finds
+- R1: Python package `lohuwika_eda_sch` in `lohuwika-eda/python/`. `connect()` finds
   the running KiCad instance and returns a `Schematic` object.
 - R2: `Schematic.sheets()`, `.symbols()`, `.nets()` read the live schematic.
 - R3: `Schematic.begin_commit()` as context manager: edits inside it are
@@ -43,19 +43,19 @@ Python module. No Python interpreter inside eeschema.
 - KiCad not running: `ConnectionError`, text `KiCad is not running or its API is
   disabled`.
 - Unmodified KiCad without the schematic commands: `SchematicApiError` with
-  status `AS_UNHANDLED`, text `this KiCad has no schematic API; use mspice-eda`.
+  status `AS_UNHANDLED`, text `this KiCad has no schematic API; use lohuwika-eda`.
 - Exception inside the `with` block: commit is not ended, no half edit remains
   (KiCad commit is dropped).
 
 ## Affected areas
 
-- `mspice-eda/python/` (new), `mspice-eda/docs/TESTING.md` (test command).
+- `lohuwika-eda/python/` (new), `lohuwika-eda/docs/TESTING.md` (test command).
 - No KiCad file.
 
 ## Out of scope
 
 - Embedded Python console in eeschema. SWIG module for eeschema. Board API.
-- Any MSpice code. The package must not import or call MSpice.
+- Any LoHuWiKa code. The package must not import or call LoHuWiKa.
 
 ## Decisions and assumptions
 

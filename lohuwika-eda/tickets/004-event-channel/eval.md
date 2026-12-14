@@ -15,7 +15,7 @@ event line. Use a copy of a `demos/` project. Never edit the originals.
 | C3 | R2 | positive | connect with the token | `hello` arrives |
 | C4 | R2 | negative | connect with a wrong token; then with no token | connection closed in both cases, 0 events received, KiCad keeps running |
 | C5 | R2 | negative | send a write request (any bytes) over the event connection | no change in the design; connection closed |
-| C6 | R3 | positive | connect with a compatible client version | `hello` has `compatible: true`, mspice_eda, protocol and KiCad versions |
+| C6 | R3 | positive | connect with a compatible client version | `hello` has `compatible: true`, lohuwika_eda, protocol and KiCad versions |
 | C7 | R3 | negative | connect with an unsupported client version | `hello` has `compatible: false` with the eda#005 error text; then closed |
 | C8 | R4 | positive | move symbol R5 by mouse in the schematic editor | one `move` event with `ref` `R5`, `from`, `to`, `by` `user`, all fields of R4 present |
 | C9 | R4 | negative | check every event line against the field list of R4 | no missing field, no unknown field name; `t` is UTC with ms |

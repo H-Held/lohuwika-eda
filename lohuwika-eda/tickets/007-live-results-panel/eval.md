@@ -2,16 +2,16 @@
 
 ## Setup
 
-Build of the fork per `mspice-eda/docs/TESTING.md`; MSpice with ticket 113
+Build of the fork per `lohuwika-eda/docs/TESTING.md`; LoHuWiKa with ticket 113
 on PATH; a fake stream server for the GUI-free checks.
 
 ## Checks
 
 | # | Req | Kind | Step | Pass when |
 |---|---|---|---|---|
-| C1 | R1 | positive | open panel on a test board | `mspice live` process started, panel shows summaries |
+| C1 | R1 | positive | open panel on a test board | `lohuwika live` process started, panel shows summaries |
 | C2 | R1 | negative | default settings, fresh profile | panel hidden, no process started |
-| C3 | R1 | negative | `mspice` not on PATH and not configured | text `MSpice not found; set the path in Preferences > MSpice` |
+| C3 | R1 | negative | `lohuwika` not on PATH and not configured | text `LoHuWiKa not found; set the path in Preferences > LoHuWiKa` |
 | C4 | R2 | positive | fake stream with layout and `mc_stats` lines | summaries and yield equal the stream values |
 | C5 | R2 | negative | stream without `mc_stats` | Monte Carlo area shows `no Monte Carlo running` |
 | C6 | R3 | positive | click worst decoupling item C5 | C5 selected, view zoomed to it |

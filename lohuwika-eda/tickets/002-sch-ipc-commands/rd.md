@@ -9,7 +9,7 @@
 - Branch: ticket/002-sch-ipc-commands
 - Merge into: mspice-eda/10.0-dev
 - Needs: eda#001: fork builds with MSVC and its tests pass
-- Related: eda#003, eda#004, MSpice#028
+- Related: eda#003, eda#004, LoHuWiKa#028
 - Decision: none
 - Version impact: Y
 
@@ -20,7 +20,7 @@ IPC API. Today they cannot: `eeschema/api/api_handler_sch.cpp` registers only
 `GetOpenDocuments`, and `api/proto/schematic/schematic_commands.proto` has no
 commands (checked 2026-12-03). Plan: cherry-pick the schematic commands from
 KiCad's development branch, see section 2 of
-`docs/integration/KICAD_FORK.md` in MSpice. They vanish again at the KiCad 11
+`docs/integration/KICAD_FORK.md` in LoHuWiKa. They vanish again at the KiCad 11
 move because they are upstream code.
 
 ## Requirements
@@ -39,7 +39,7 @@ move because they are upstream code.
 - R6: `SaveDocumentToString` works for a schematic.
 - R7: All other requests keep their old answer. The new code is only reachable
   through the IPC socket.
-- R8: Every changed KiCad file has a row in `mspice-eda/PATCHES.md`, with the
+- R8: Every changed KiCad file has a row in `lohuwika-eda/PATCHES.md`, with the
   upstream commit ID and status "cherry-pick".
 
 ## Edge cases and errors
@@ -57,7 +57,7 @@ move because they are upstream code.
 
 - `eeschema/api/`, `api/proto/schematic/`, `api/CMakeLists.txt`: cherry-picked
   code.
-- `mspice-eda/PATCHES.md`, `mspice-eda/CHANGELOG.md`.
+- `lohuwika-eda/PATCHES.md`, `lohuwika-eda/CHANGELOG.md`.
 
 ## Out of scope
 

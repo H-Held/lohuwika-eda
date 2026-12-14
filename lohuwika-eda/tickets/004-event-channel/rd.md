@@ -9,7 +9,7 @@
 - Branch: ticket/004-event-channel
 - Merge into: mspice-eda/10.0-dev
 - Needs: eda#001: fork builds with MSVC and its tests pass; eda#005: version info and compatibility check
-- Related: eda#002, MSpice#026, MSpice#021
+- Related: eda#002, LoHuWiKa#026, LoHuWiKa#021
 - Decision: none
 - Version impact: Y
 
@@ -20,8 +20,8 @@ schematic and PCB editor automatically, for example "user selected R5, then
 moved it from (102.1, 55.0) to (104.2, 55.0)". The human sees what the AI does
 and the AI can see what the human does. KiCad's IPC API has no event
 subscription (checked 2026-11-27, and no `Subscribe` in `common/api/` on
-2026-12-03). The log, replay and undo logic is not here: MSpice#026 and
-MSpice#027 (`mspice-kicad`).
+2026-12-03). The log, replay and undo logic is not here: LoHuWiKa#026 and
+LoHuWiKa#027 (`lohuwika-eda`).
 
 ## Requirements
 
@@ -34,7 +34,7 @@ MSpice#027 (`mspice-kicad`).
   session token from R1. Wrong or missing token: connection closed, no event
   sent. The token is random per KiCad start and per subscription. The channel is
   read-only: it cannot change the design.
-- R3: First message is `hello` with `mspice_eda` version, event protocol version
+- R3: First message is `hello` with `lohuwika_eda` version, event protocol version
   and KiCad version. Version check as in eda#005: incompatible client version
   gives `hello` with `compatible: false` and the exact text from eda#005, then the
   connection closes.
@@ -57,7 +57,7 @@ MSpice#027 (`mspice-kicad`).
   (text `Events: 1 listener`).
 - R9: Slow or stuck listener never blocks the editor. Events for a stuck listener
   are dropped, and a `dropped` event with the count follows once it recovers.
-- R10: Every changed KiCad file has a row in `mspice-eda/PATCHES.md`.
+- R10: Every changed KiCad file has a row in `lohuwika-eda/PATCHES.md`.
 
 ## Edge cases and errors
 
@@ -73,13 +73,13 @@ MSpice#027 (`mspice-kicad`).
 
 - `common/api/`, `eeschema/`, `pcbnew/`, `include/commit.h` and
   `common/commit.cpp` or the editor frames (exact hooks: verify, minimal patch).
-- `api/proto/` (new file). `mspice-eda/PATCHES.md`, `mspice-eda/docs/`: one
+- `api/proto/` (new file). `lohuwika-eda/PATCHES.md`, `lohuwika-eda/docs/`: one
   page `EVENTS.md` with the protocol.
 
 ## Out of scope
 
-- Log file, replay, undo of steps, follow view, narration: `mspice-kicad`.
-- File watcher and polling fallbacks for unmodified KiCad: MSpice#026.
+- Log file, replay, undo of steps, follow view, narration: `lohuwika-eda`.
+- File watcher and polling fallbacks for unmodified KiCad: LoHuWiKa#026.
 - Mouse-move events. Any edit function through the event channel.
 
 ## Decisions and assumptions
@@ -89,4 +89,4 @@ MSpice#027 (`mspice-kicad`).
   because `kicad_token` is only a mismatch check, not an access secret (it is
   returned in every response).
 - 2026-12-03: `by` is derived from the API client name of the commit, not from
-  the AI itself. `mspice-kicad` maps its client name to `ai`.
+  the AI itself. `lohuwika-eda` maps its client name to `ai`.
